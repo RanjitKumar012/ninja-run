@@ -6,6 +6,16 @@ A mobile-friendly 3D endless runner set in a Japanese-themed world. The ninja ru
 
 ---
 
+## Screenshots
+
+| Start screen | Gameplay | Game over |
+|---|---|---|
+| ![Start screen](Docs/start-screen.png) | ![Gameplay](Docs/gameplay.png) | ![Game over](Docs/game-over.png) |
+
+**▶ Play in your browser:** _link coming soon (itch.io)_
+
+---
+
 ## Features
 
 - **Automatic forward running** with smooth, physics-safe movement (kinematic Rigidbody + `MovePosition`)
@@ -18,6 +28,7 @@ A mobile-friendly 3D endless runner set in a Japanese-themed world. The ninja ru
 - **Endless world** that recycles road segments, with randomised torii gates, pagodas, cherry blossom trees and stone lanterns
 - **Object pooling** (Unity's `ObjectPool<T>`) for coins and obstacles, so nothing is created or destroyed during play
 - **Responsive UI** that fits portrait phones and landscape PCs
+- **Subway-Surfers-style start screen**: the camera faces the ninja on the menu, a tap anywhere starts the run, and the camera swings smoothly behind him
 - **Full UI flow**: Start screen, HUD (coins top-left, score, pause top-right, lane buttons), Pause screen and Game Over screen with Restart
 - **Audio**: koto-style looping music, plus coin, lane-switch, crash and click sound effects
 - **Polish**: procedural run animation, camera shake on crash, fog, a sunset skybox, and bloom/colour-grading post-processing
@@ -29,7 +40,7 @@ A mobile-friendly 3D endless runner set in a Japanese-themed world. The ninja ru
 | Move to left lane | **A** / **←** | **<** button (bottom-left) |
 | Move to right lane | **D** / **→** | **>** button (bottom-right) |
 | Pause / Resume | **Esc** / **P** | **II** button (top-right) |
-| Start / Restart | **Space** / **Enter** | **PLAY** / **RESTART** buttons |
+| Start / Restart | **Space** / **Enter** | Tap anywhere / **RESTART** button |
 
 ## Architecture
 
@@ -57,7 +68,7 @@ CoinSpawner      – pooled coin rows, asks ObstacleSpawner.IsBlocked() to avoid
 | `Player/PlayerController.cs` | Auto-run, two-lane switching, lean, obstacle collision |
 | `Player/CoinCollector.cs` | Detects coins and reports them to the GameManager |
 | `Player/NinjaAnimator.cs` | Procedural run, idle and fall animation |
-| `Camera/CameraFollow.cs` | Third-person follow camera with crash shake |
+| `Camera/CameraFollow.cs` | Menu view to gameplay view camera swing, third-person follow, crash shake |
 | `Spawning/RoadSpawner.cs` | Endless road by recycling segments |
 | `Spawning/ObstacleSpawner.cs` | Spawns and pools obstacles, increasing difficulty |
 | `Spawning/CoinSpawner.cs` | Spawns and pools coin rows |
@@ -66,8 +77,10 @@ CoinSpawner      – pooled coin rows, asks ObstacleSpawner.IsBlocked() to avoid
 | `Environment/RoadSegment.cs` | Randomises scenery on each reuse |
 | `Environment/BackgroundFollower.cs` | Keeps mountains and clouds on the horizon |
 | `UI/UIManager.cs` | Screens, HUD, button handlers |
+| `UI/UIPulse.cs` | Pulsing "TAP TO PLAY" text |
 | `UI/ResponsiveCanvasScaler.cs` | Keeps the UI on screen in both portrait (phone) and landscape (PC) |
 | `Audio/AudioManager.cs` | Music and sound effects |
+| `Editor/BuildTools.cs` | One-click Web / Android / Windows builds (web uses the Mobile quality level so URP renders correctly in WebGL) |
 | `Editor/NinjaRunnerBuilder.cs` | Editor tool that generates the scene, prefabs, materials and UI |
 
 ## Project Structure
