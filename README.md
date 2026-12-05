@@ -2,6 +2,8 @@
 
 A mobile-friendly 3D endless runner set in a Japanese-themed world. The ninja runs automatically along a stone road. You switch between **two lanes** to dodge obstacles and collect coins, while the game keeps getting faster.
 
+> **Play it:** https://ranjitku73.itch.io/ninja-run
+>
 > Built with **Unity 6 (6000.4)**, **Universal Render Pipeline**, **C#**, **TextMeshPro** and the **new Input System**.
 
 ---
@@ -12,7 +14,7 @@ A mobile-friendly 3D endless runner set in a Japanese-themed world. The ninja ru
 |---|---|---|
 | ![Start screen](Docs/start-screen.png) | ![Gameplay](Docs/gameplay.png) | ![Game over](Docs/game-over.png) |
 
-**▶ Play in your browser:** _link coming soon (itch.io)_
+**▶ [Play Ninja Run in your browser on itch.io](https://ranjitku73.itch.io/ninja-run)**
 
 ---
 
